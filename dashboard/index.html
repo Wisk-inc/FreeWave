@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contributor Dashboard | FreeWave</title>
+    <link rel="stylesheet" href="../public/style.css">
+</head>
+<body style="padding: 40px; overflow: auto;">
+    <h1>Node Dashboard</h1>
+    <p>Live statistics for your contribution.</p>
+    <div class="stat-cards" style="margin-top: 20px;">
+        <div class="card">
+            <label>CURRENT LOAD</label>
+            <div class="value" id="local-load">0%</div>
+        </div>
+        <div class="card">
+            <label>ACTIVE USERS</label>
+            <div class="value" id="local-users">0</div>
+        </div>
+        <div class="card">
+            <label>DATA SERVED</label>
+            <div class="value" id="local-data">0 MB</div>
+        </div>
+    </div>
+    <script>
+        async function update() {
+            try {
+                // Assuming the dashboard is served by the node or can access its stats
+                const res = await fetch('/stats');
+                const data = await res.json();
+                document.getElementById('local-load').textContent = data.load + '%';
+                document.getElementById('local-users').textContent = data.active_users;
+                document.getElementById('local-data').textContent = (data.total_data / 1024 / 1024).toFixed(2) + ' MB';
+            } catch (e) {}
+        }
+        setInterval(update, 2000);
+        update();
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeWave | Distributed Web Proxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">
+            <span class="pulse-dot"></span>
+            <h1>FREEWAVE</h1>
+        </div>
+        <div class="live-stats">
+            <div class="stat-item"><span id="total-nodes">0</span> NODES ONLINE</div>
+            <div class="divider">|</div>
+            <div class="stat-item"><span id="total-users">0</span> USERS NOW</div>
+            <div class="divider">|</div>
+            <div class="network-status">
+                <span class="status-dot"></span>
+                NETWORK ACTIVE
+            </div>
+        </div>
+        <div class="actions">
+            <button id="browse-btn" class="btn-primary">BROWSE NOW</button>
+            <button id="contribute-btn" class="btn-secondary">CONTRIBUTE</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="panel-header">
+                ACTIVE NODES [<span id="node-count-header">0</span>]
+            </div>
+            <div id="node-list" class="node-list">
+                <!-- Node cards will be injected here -->
+            </div>
+            <div class="panel-footer">
+                <div class="footer-stat">Total Bandwidth: <span id="total-bw">0 GB</span></div>
+                <div class="footer-stat">Users Served: <span id="total-users-served">0</span></div>
+                <div class="footer-stat">Countries: <span id="country-count">0</span></div>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div id="stats-view" class="view">
+                <div class="stat-cards">
+                    <div class="card">
+                        <label>NODES ONLINE</label>
+                        <div class="value" id="card-nodes">0</div>
+                    </div>
+                    <div class="card">
+                        <label>USERS NOW</label>
+                        <div class="value" id="card-users">0</div>
+                    </div>
+                    <div class="card">
+                        <label>BANDWIDTH TODAY</label>
+                        <div class="value" id="card-bw">0 GB</div>
+                    </div>
+                    <div class="card">
+                        <label>UPTIME BEST</label>
+                        <div class="value" id="card-uptime">99.2%</div>
+                    </div>
+                </div>
+                <div class="graph-container">
+                    <h3>NETWORK USAGE (24H)</h3>
+                    <canvas id="usage-graph"></canvas>
+                </div>
+                <div class="map-container">
+                    <h3>GLOBAL NODE LOCATIONS</h3>
+                    <div id="node-map">
+                        <!-- Simplified map or location list -->
+                        <div id="location-list"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="browser-view" class="view hidden">
+                <div class="browser-toolbar">
+                    <div class="nav-controls">
+                        <button id="nav-back">←</button>
+                        <button id="nav-forward">→</button>
+                        <button id="nav-refresh">↺</button>
+                        <button id="nav-home">⌂</button>
+                    </div>
+                    <div class="url-bar">
+                        <span class="lock">🔒</span>
+                        <input type="text" id="url-input" placeholder="Enter URL or search...">
+                        <button id="go-btn">GO</button>
+                    </div>
+                    <div class="routing-info">
+                        Routing through: <span id="selected-node-name">None</span>
+                    </div>
+                </div>
+                <div class="iframe-container">
+                    <div id="loading-bar"></div>
+                    <iframe id="browser-iframe" src="about:blank"></iframe>
+                    <div id="iframe-badge" class="hidden">
+                        Connected via <span id="badge-node-name">Node</span> <span class="status-dot green"></span>
+                        <span id="load-speed">0.5s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contribute-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Join the Network</h2>
+            <p class="subtitle">Run a node. Give someone internet.</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="android">Android (Termux)</button>
+                <button class="tab-btn" data-tab="linux">Linux</button>
+                <button class="tab-btn" data-tab="windows">Windows</button>
+            </div>
+
+            <div class="tab-content" id="android-tab">
+                <pre><code>pkg install nodejs git -y
+git clone https://github.com/freewave/freewave
+cd freewave
+npm install
+npm start</code></pre>
+            </div>
+            <div class="tab-content hidden" id="linux-tab">
+                <pre><code>sudo apt update
+sudo apt install nodejs npm git -y
+git clone https://github.com/freewave/freewave
+cd freewave
+npm install
+npm start</code></pre>
+            </div>
+            <div class="tab-content hidden" id="windows-tab">
+                <p>1. Install Node.js from nodejs.org</p>
+                <p>2. Download source from GitHub</p>
+                <p>3. Run <code>install.bat</code></p>
+            </div>
+
+            <div class="contribution-impact">
+                <h3>Your Impact</h3>
+                <ul>
+                    <li>Use as little as 500MB bandwidth</li>
+                    <li>Help up to 50 people daily</li>
+                    <li>Global visibility on our map</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
